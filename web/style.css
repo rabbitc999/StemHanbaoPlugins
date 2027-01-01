@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #f4f6f9; color: #24303c; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.page { max-width: 680px; margin: 0 auto; padding: 16px 14px 40px; }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 4px 2px 12px; }
+h1 { margin: 0; font-size: 21px; font-weight: 700; }
+.sub { color: #6d7c8a; font-size: 13px; margin-top: 2px; }
+.top-actions { display: flex; gap: 8px; flex-shrink: 0; }
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid transparent; padding: 8px 12px; }
+button:active { opacity: .72; }
+.ghost { background: #fff; border-color: #dde4ec; color: #4d5d6c; font-size: 13px; }
+.primary { background: #3f7cac; color: #fff; font-weight: 600; align-self: flex-start; }
+.card { background: #fff; border: 1px solid #e6ecf2; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+h2 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+/* ---- 顶部 Tab 切换：数值 / 符号 / 逻辑 / 脚本 ---- */
+.tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; background: #e5ecf3; border-radius: 12px; }
+.tab { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 6px; border: none; border-radius: 9px; background: transparent; color: #53677a; font-size: 14px; font-weight: 600; }
+.tab.active { background: #fff; color: #2f6392; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.tab:disabled { color: #a9b5c1; opacity: .7; }
+.panel[hidden] { display: none; }
+.notice { margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: #fff4e0; border: 1px solid #f2d9a8; color: #8a5a12; font-size: 13px; }
+.form { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field[hidden] { display: none; }
+.field > span { color: #6d7c8a; font-size: 12px; }
+input[type=text], textarea, select { font: inherit; border: 1px solid #d8e1ea; border-radius: 9px; padding: 8px 10px; background: #fff; color: #24303c; min-width: 0; width: 100%; }
+textarea { resize: vertical; line-height: 1.45; }
+textarea:focus, input[type=text]:focus, select:focus { outline: none; border-color: #3f7cac; }
+/* ---- 数学符号与函数候选键盘 ---- */
+.pad { display: flex; flex-direction: column; gap: 6px; }
+.pad-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.pad-row::-webkit-scrollbar { display: none; }
+.sym { flex: 0 0 auto; min-width: 38px; padding: 7px 10px; font-size: 14px; background: #f2f6fa; border-color: #dbe5ef; color: #2f4b66; font-weight: 600; }
+.fn-row .fn { flex: 0 0 auto; padding: 6px 11px; font-size: 13px; border-radius: 999px; background: #eef5fb; border-color: #cfe0ef; color: #31648f; }
+.result-card { border-color: #d8e4ef; }
+.result-head { font-size: 13px; font-weight: 600; color: #4d6a84; margin-bottom: 8px; }
+.result-head.bad { color: #b23a52; }
+.result-text { margin: 0; white-space: pre-wrap; word-break: break-word; font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #1c2a36; }
+.result-latex { margin-top: 8px; font-size: 13px; color: #51677c; word-break: break-word; }
+.result-latex code { background: #f2f6fa; border-radius: 6px; padding: 2px 6px; }
+.result-error { color: #b23a52; font-size: 14px; word-break: break-word; }
+.logs { margin-top: 10px; background: #f7f9fb; border: 1px solid #e3eaf1; border-radius: 9px; padding: 8px 10px; }
+.logs-title { font-size: 12px; color: #6d7c8a; margin-bottom: 4px; }
+.log-line { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #3c4c5c; word-break: break-word; }
+details.fields { margin-top: 10px; }
+details.fields summary { cursor: pointer; color: #4d6a84; font-size: 13px; }
+.fields dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12px; }
+.fields dt { color: #6d7c8a; }
+.fields dd { margin: 0; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #33495f; }

@@ -1,0 +1,6 @@
+# 构建产物：入口字节码与可导入 zip 都由 tools/build_release.py 现场生成
+dist/
+.tmp-build/
+*.luac
+*.part
+__pycache__/

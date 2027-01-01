@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>理科工具箱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>理科工具箱</h1>
+      <div class="sub">数值、符号、逻辑与脚本，一处算清楚</div>
+    </div>
+    <div class="top-actions">
+      <button id="exit" type="button" class="ghost">退出</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="功能切换">
+    <button type="button" class="tab active" role="tab" data-tab="calc" id="tab-calc" aria-controls="panel-calc" aria-selected="true">数值</button>
+    <button type="button" class="tab" role="tab" data-tab="cas" id="tab-cas" aria-controls="panel-cas" aria-selected="false">符号</button>
+    <button type="button" class="tab" role="tab" data-tab="logic" id="tab-logic" aria-controls="panel-logic" aria-selected="false">逻辑</button>
+    <button type="button" class="tab" role="tab" data-tab="code" id="tab-code" aria-controls="panel-code" aria-selected="false">脚本</button>
+  </nav>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <!-- ---- 数值计算 ---- -->
+  <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+    <section class="card">
+      <h2>数值计算</h2>
+      <form id="form-calc" class="form">
+        <textarea id="calc-expr" rows="2" placeholder="输入表达式，例如 (1+2)*3 或 math.sqrt(2)"></textarea>
+        <div class="pad" data-panel="panel-calc">
+          <div class="pad-row">
+            <button type="button" class="sym" data-insert="+">+</button>
+            <button type="button" class="sym" data-insert="-">−</button>
+            <button type="button" class="sym" data-insert="*">×</button>
+            <button type="button" class="sym" data-insert="/">÷</button>
+            <button type="button" class="sym" data-insert="^">^</button>
+            <button type="button" class="sym" data-insert="(">(</button>
+            <button type="button" class="sym" data-insert=")">)</button>
+            <button type="button" class="sym" data-insert=",">,</button>
+            <button type="button" class="sym" data-insert="%">%</button>
+            <button type="button" class="sym" data-insert="math.pi">π</button>
+            <button type="button" class="sym" data-insert="^2">x²</button>
+            <button type="button" class="sym" data-insert="math.sqrt(">√</button>
+            <button type="button" class="sym" data-act="back">⌫</button>
+            <button type="button" class="sym" data-act="clear">清空</button>
+          </div>
+          <div class="pad-row fn-row">
+            <button type="button" class="fn" data-insert="math.sqrt(">sqrt</button>
+            <button type="button" class="fn" data-insert="math.sin(">sin</button>
+            <button type="button" class="fn" data-insert="math.cos(">cos</button>
+            <button type="button" class="fn" data-insert="math.tan(">tan</button>
+            <button type="button" class="fn" data-insert="math.asin(">asin</button>
+            <button type="button" class="fn" data-insert="math.acos(">acos</button>
+            <button type="button" class="fn" data-insert="math.atan(">atan</button>
+            <button type="button" class="fn" data-insert="math.log(">ln</button>
+            <button type="button" class="fn" data-insert="math.log10(">log10</button>
+            <button type="button" class="fn" data-insert="math.exp(">exp</button>
+            <button type="button" class="fn" data-insert="math.abs(">abs</button>
+            <button type="button" class="fn" data-insert="math.floor(">floor</button>
+            <button type="button" class="fn" data-insert="math.ceil(">ceil</button>
+            <button type="button" class="fn" data-insert="math.max(">max</button>
+            <button type="button" class="fn" data-insert="math.min(">min</button>
+          </div>
+        </div>
+        <button type="submit" class="primary">计算</button>
+      </form>
+    </section>
+    <section class="card result-card" id="result-calc" hidden></section>
+  </section>
+
+  <!-- ---- 符号运算 ---- -->
+  <section class="panel" id="panel-cas" role="tabpanel" aria-labelledby="tab-cas" hidden>
+    <section class="card">
+      <h2>符号运算</h2>
+      <form id="form-cas" class="form">
+        <select id="cas-op">
+          <option value="simplify">化简 simplify</option>
+          <option value="expand">展开 expand</option>
+          <option value="factor">因式分解 factor</option>
+          <option value="diff">求导 diff</option>
+          <option value="integrate">积分 integrate</option>
+          <option value="limit">极限 limit</option>
+          <option value="series">级数展开 series</option>
+          <option value="solve">解方程 solve</option>
+          <option value="roots">多项式根 roots</option>
+          <option value="sum">求和 sum</option>
+          <option value="evalf">近似值 evalf</option>
+          <option value="latex">转 LaTeX latex</option>
+          <option value="truth">等式判定 truth</option>
+        </select>
+        <textarea id="cas-expr" rows="2" placeholder="输入表达式，例如 x^2 - 1 或 sin(x)/x"></textarea>
+        <div class="pad" data-panel="panel-cas">
+          <div class="pad-row">
+            <button type="button" class="sym" data-insert="+">+</button>
+            <button type="button" class="sym" data-insert="-">−</button>
+            <button type="button" class="sym" data-insert="*">×</button>
+            <button type="button" class="sym" data-insert="/">÷</button>
+            <button type="button" class="sym" data-insert="^">^</button>
+            <button type="button" class="sym" data-insert="(">(</button>
+            <button type="button" class="sym" data-insert=")">)</button>
+            <button type="button" class="sym" data-insert=",">,</button>
+            <button type="button" class="sym" data-insert="pi">π</button>
+            <button type="button" class="sym" data-insert="e">e</button>
+            <button type="button" class="sym" data-insert="^2">x²</button>
+            <button type="button" class="sym" data-insert="sqrt(">√</button>
+            <button type="button" class="sym" data-insert="=">=</button>
+            <button type="button" class="sym" data-insert="inf">∞</button>
+            <button type="button" class="sym" data-act="back">⌫</button>
+            <button type="button" class="sym" data-act="clear">清空</button>
+          </div>
+          <div class="pad-row fn-row">
+            <button type="button" class="fn" data-insert="sqrt(">sqrt</button>
+            <button type="button" class="fn" data-insert="sin(">sin</button>
+            <button type="button" class="fn" data-insert="cos(">cos</button>
+            <button type="button" class="fn" data-insert="tan(">tan</button>
+            <button type="button" class="fn" data-insert="asin(">asin</button>
+            <button type="button" class="fn" data-insert="acos(">acos</button>
+            <button type="button" class="fn" data-insert="atan(">atan</button>
+            <button type="button" class="fn" data-insert="ln(">ln</button>
+            <button type="button" class="fn" data-insert="log(">log</button>
+            <button type="button" class="fn" data-insert="exp(">exp</button>
+            <button type="button" class="fn" data-insert="abs(">abs</button>
+          </div>
+        </div>
+        <div class="grid">
+          <label class="field"><span>变量 var</span><input id="cas-var" type="text" value="x" autocomplete="off"></label>
+          <label class="field" data-ops="integrate sum"><span>下限 lower</span><input id="cas-lower" type="text" placeholder="如 0 或 -inf" autocomplete="off"></label>
+          <label class="field" data-ops="integrate sum"><span>上限 upper</span><input id="cas-upper" type="text" placeholder="如 1 或 inf" autocomplete="off"></label>
+          <label class="field" data-ops="limit series"><span>趋近点 point</span><input id="cas-point" type="text" placeholder="如 0 或 inf" autocomplete="off"></label>
+          <label class="field" data-ops="series"><span>展开阶数 order</span><input id="cas-order" type="text" inputmode="numeric" placeholder="默认 6" autocomplete="off"></label>
+          <label class="field" data-ops="evalf"><span>有效位数 precision</span><input id="cas-precision" type="text" inputmode="numeric" placeholder="默认 10" autocomplete="off"></label>
+          <label class="field" data-ops="solve roots"><span>求解域 domain</span>
+            <select id="cas-domain"><option value="real">实数域 real</option><option value="complex">复数域 complex</option></select>
+          </label>
+        </div>
+        <button type="submit" class="primary">计算</button>
+      </form>
+    </section>
+    <section class="card result-card" id="result-cas" hidden></section>
+  </section>
+
+  <!-- ---- 逻辑推演 ---- -->
+  <section class="panel" id="panel-logic" role="tabpanel" aria-labelledby="tab-logic" hidden>
+    <section class="card">
+      <h2>逻辑推演</h2>
+      <form id="form-logic" class="form">
+        <select id="logic-op">
+          <option value="truth">真值表 truth</option>
+          <option value="equiv">等价判定 equiv</option>
+          <option value="simplify">化简 simplify</option>
+          <option value="minimize">最小项化简 minimize</option>
+          <option value="prove">归结证明 prove</option>
+          <option value="unify">合一 unify</option>
+          <option value="check">证明检查 check</option>
+          <option value="help">帮助 help</option>
+        </select>
+        <textarea id="logic-expr" rows="2" placeholder="公式，例如 (P → Q) ∧ (Q → R) → (P → R)"></textarea>
+        <div class="pad" data-panel="panel-logic">
+          <div class="pad-row">
+            <button type="button" class="sym" data-insert="¬">¬</button>
+            <button type="button" class="sym" data-insert=" ∧ ">∧</button>
+            <button type="button" class="sym" data-insert=" ∨ ">∨</button>
+            <button type="button" class="sym" data-insert=" → ">→</button>
+            <button type="button" class="sym" data-insert=" ↔ ">↔</button>
+            <button type="button" class="sym" data-insert="∀x ">∀</button>
+            <button type="button" class="sym" data-insert="∃x ">∃</button>
+            <button type="button" class="sym" data-insert="(">(</button>
+            <button type="button" class="sym" data-insert=")">)</button>
+            <button type="button" class="sym" data-insert="P">P</button>
+            <button type="button" class="sym" data-insert="Q">Q</button>
+            <button type="button" class="sym" data-insert="R">R</button>
+            <button type="button" class="sym" data-act="back">⌫</button>
+            <button type="button" class="sym" data-act="clear">清空</button>
+          </div>
+        </div>
+        <label class="field" data-ops="equiv unify"><span>第二个公式 other</span><input id="logic-other" type="text" placeholder="例如 ¬(P ∧ Q)" autocomplete="off"></label>
+        <label class="field" data-ops="prove"><span>前提 premises（每行一条）</span><textarea id="logic-premises" rows="3" placeholder="P → Q&#10;Q → R&#10;P"></textarea></label>
+        <label class="field" data-ops="prove"><span>待证结论 conclusion</span><input id="logic-conclusion" type="text" placeholder="例如 R" autocomplete="off"></label>
+        <label class="field" data-ops="check"><span>证明行 proof（每行：规则 | 公式 | 引用）</span><textarea id="logic-proof" rows="4" placeholder="premise | P → Q&#10;assume | P&#10;imp-e | Q | 1,2"></textarea></label>
+        <button type="submit" class="primary">推演</button>
+      </form>
+    </section>
+    <section class="card result-card" id="result-logic" hidden></section>
+  </section>
+
+  <!-- ---- 脚本验证 ---- -->
+  <section class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+    <section class="card">
+      <h2>脚本验证</h2>
+      <form id="form-code" class="form">
+        <textarea id="code-src" rows="8" placeholder="把答案赋给 result，例如：&#10;result = 0&#10;for i = 1, 10 do result = result + i end"></textarea>
+        <div class="pad" data-panel="panel-code">
+          <div class="pad-row">
+            <button type="button" class="sym" data-insert="+">+</button>
+            <button type="button" class="sym" data-insert="-">−</button>
+            <button type="button" class="sym" data-insert="*">×</button>
+            <button type="button" class="sym" data-insert="/">÷</button>
+            <button type="button" class="sym" data-insert="^">^</button>
+            <button type="button" class="sym" data-insert="%">%</button>
+            <button type="button" class="sym" data-insert="(">(</button>
+            <button type="button" class="sym" data-insert=")">)</button>
+            <button type="button" class="sym" data-insert=", ">,</button>
+            <button type="button" class="sym" data-insert="result = ">result =</button>
+            <button type="button" class="sym" data-act="back">⌫</button>
+            <button type="button" class="sym" data-act="clear">清空</button>
+          </div>
+          <div class="pad-row fn-row">
+            <button type="button" class="fn" data-insert="math.sqrt(">sqrt</button>
+            <button type="button" class="fn" data-insert="math.sin(">sin</button>
+            <button type="button" class="fn" data-insert="math.cos(">cos</button>
+            <button type="button" class="fn" data-insert="math.abs(">abs</button>
+            <button type="button" class="fn" data-insert="math.floor(">floor</button>
+            <button type="button" class="fn" data-insert="math.ceil(">ceil</button>
+            <button type="button" class="fn" data-insert="math.max(">max</button>
+            <button type="button" class="fn" data-insert="math.min(">min</button>
+            <button type="button" class="fn" data-insert="math.pi">pi</button>
+          </div>
+        </div>
+        <button type="submit" class="primary">运行脚本</button>
+      </form>
+    </section>
+    <section class="card result-card" id="result-code" hidden></section>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

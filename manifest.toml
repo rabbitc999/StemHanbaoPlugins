@@ -1,0 +1,113 @@
+# 插件清单：字段口径与 Hanbao 宿主一致，详细文档见仓库 README 与 https://github.com/rabbitc999/Hanbao
+# 设计参考原始仓库：https://github.com/rabbitc999/VibeLang
+
+# ---- 基本信息 ----
+# 插件唯一标识（字母数字/-/_，与目录名一致）
+id = "calculator"
+# 插件列表显示名称
+name = "理科人设与工具箱"
+# 展示用作者名
+author = "小兔糖糖_OvO"
+# 命名空间：同名包用 authorId.pluginId 区分
+authorId = "rabbitc"
+# 语义化版本，用于依赖比较与升级提示
+version = "1.4.0"
+# 许可证名或 SPDX 标识（如 MIT、Apache-2.0），空串表示未声明
+license = "MIT"
+
+# 插件协议版本（当前宿主为 1）
+apiVersion = 1
+
+# ---- 文件与设置 ----
+# 给模型看的使用说明组：SKILL.md 为共享规则，SKILL.<工具名>.md 在 load_skill 时按工具按需加载
+skill = ["SKILL.md", "SKILL.calc.md", "SKILL.code.md", "SKILL.cas.md", "SKILL.logic.md"]
+# 入口脚本：debug 为 main.lua，release 构建改写为 main.luac
+entry = "main.lua"
+# 插件详情页展示的介绍文件
+readme = "README.md"
+
+# ---- 能力声明 ----
+# "prompt" 注入上下文，"tool" 注册函数调用，可同时声明
+# prompt 仅用于可开关的理工科人设（on_prompt 读设置决定是否注入），不注入 SKILL
+kind = ["prompt", "tool"]
+# 事件钩子：on_prompt 在拼提示词时按设置注入理工科人设；其余事件不唤醒
+hooks = ["on_prompt"]
+# 工具名列表，main.lua 需导出同名 spec()/handle_tool() 或全局函数
+tools = ["calc", "code", "cas", "logic"]
+# 权限白名单：纯本地计算，画布页需要 ui:webview，不申请系统权限
+permissions = ["ui:webview"]
+# 角色级提示词增强：理工科人设由角色设置页按角色维护，此处声明供新建角色取模板默认值
+promptEnhancement = true
+
+# ---- 设置分组：四个功能可分别开关，默认全开 ----
+[[settings]]
+section = "功能开关"
+
+[[settings.items]]
+key = "enable_calc"
+type = "bool"
+default = "true"
+label = "数值计算 calc"
+
+[[settings.items]]
+key = "enable_code"
+type = "bool"
+default = "true"
+label = "脚本验证 code"
+
+[[settings.items]]
+key = "enable_cas"
+type = "bool"
+default = "true"
+label = "符号计算 cas"
+
+[[settings.items]]
+key = "enable_logic"
+type = "bool"
+default = "true"
+label = "逻辑推演 logic"
+
+# ---- 理工科人设：可开关的提示词注入，文案见 persona/ 目录 ----
+[[settings]]
+section = "理工科人设"
+
+[[settings.items]]
+key = "persona_enabled"
+type = "bool"
+default = "false"
+label = "启用理工科人设"
+roleScoped = true
+
+[[settings.items]]
+key = "persona_style"
+type = "choice"
+default = "理工男"
+label = "人设风格"
+options = ["理工男", "理工女", "严谨导师"]
+roleScoped = true
+
+# ---- 工具调用记录：本轮完整调用与结果以 Markdown 文件随回复发进聊天 ----
+[[settings]]
+section = "工具调用记录"
+
+[[settings.items]]
+key = "report_enabled"
+type = "bool"
+default = "true"
+label = "聊天里输出工具调用记录（Markdown 文件）"
+
+# ---- 聊天加号面板入口：point=chat_more 时显示 ----
+[[ui]]
+point = "chat_more"
+label = "工具箱"
+icon = "icon.svg"
+
+# ---- 点击入口直接执行的开局工具与参数：打开画布页 ----
+[ui.launch]
+tool = "calc"
+args = "{\"action\":\"panel\"}"
+title = "理科人设与工具箱"
+
+# ---- HTML 画布入口（单文件内联）----
+[webview]
+entry = "web/index.html"
