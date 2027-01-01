@@ -1,6 +1,6 @@
 # 理科人设与工具箱（StemHanbaoPlugins）
 
-Hanbao 的独立插件仓库，插件 id 保持 `calculator` 不变。底层符号运算与数理逻辑算法来自 [VibeLang](https://github.com/rabbitc999/VibeLang)，本仓库负责把它封装成角色人设、四类工具、画布页与调用记录，供 [Hanbao](https://github.com/rabbitc999/Hanbao) 在构建期按附加仓库链接注入或直接导入 zip 使用。
+Hanbao 的独立插件仓库，插件 id 保持 `calculator` 不变。底层符号运算与数理逻辑算法来自 [VibeLang](https://github.com/rabbitc999/VibeLang)，本仓库负责把它封装成角色人设、四类工具、画布页与调用记录，供 [HanbaoApp](https://github.com/rabbitc999/HanbaoApp) 在构建期按附加仓库链接注入或直接导入 zip 使用。
 
 为理工科打造计算验证、计算机代数系统与逻辑推演工具箱，演绎具体而严谨的推理；让角色具备严格的推理、验证与计算能力，演绎理工男或理工女的形象。
 
